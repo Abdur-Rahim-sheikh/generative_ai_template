@@ -1,10 +1,11 @@
+from typing import Protocol
+
 import pytest
 
-from ....services import TTSService, BillingService
 from ....schemas.script import SpeechSegment
+from ....services import BillingService, TTSService
 from ...dummies import DummyTTS
 from .conftest import SeedDbFactory
-from typing import Protocol
 
 
 @pytest.fixture

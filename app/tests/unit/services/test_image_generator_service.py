@@ -41,7 +41,6 @@ class TestImageGenerationService:
     async def test_happy_image_generation(
         self, image_service: ImageService, seeded_db: SeedDbFactory
     ):
-
         COIN_BALANCE = 50
         FREE_USES_REMAINING = 5
         COIN_COST = 20
@@ -68,7 +67,6 @@ class TestImageGenerationService:
     async def test_happy_image_generation_with_free_coin(
         self, image_service: ImageService, seeded_db: SeedDbFactory
     ):
-
         COIN_BALANCE = 50
         FREE_USES_REMAINING = 5
         COIN_COST = 5

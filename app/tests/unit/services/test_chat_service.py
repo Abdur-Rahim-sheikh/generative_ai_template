@@ -128,7 +128,6 @@ async def test_enhance_returns_enhanced_text_list(
 
 
 async def test_enhance_prompt_returns_string(chat_service: ChatService):
-
     result = await chat_service.enhance_realistic_image_prompt("a cat on a table")
     assert isinstance(result, str)
 
@@ -141,7 +140,6 @@ async def test_enhance_prompt_uses_llm_ask(chat_service: ChatService, llm: Dummy
 async def test_generator_failure_does_not_revert_billing(
     chat_service: ChatService, fake_uow: FakeUnitOfWork, seeded_db: SeedDbFactory
 ):
-
     COIN_BALANCE = 50
     FREE_USES_REMAINING = 5
     COIN_COST = 30

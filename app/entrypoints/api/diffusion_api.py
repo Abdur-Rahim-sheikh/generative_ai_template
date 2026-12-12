@@ -1,15 +1,16 @@
+from typing import Annotated
+
 from arq.connections import ArqRedis
 from arq.jobs import Job, JobStatus
 from fastapi import APIRouter, Depends, HTTPException
 
+from ...config import ProductTitle
 from ...dependencies import get_job_queue
+from ...dependencies.auth import get_user_wallet_id
 from ...schemas.common import JobResponse, StatusResponse
 from ...schemas.image import PromptAndImageToImageRequest, PromptToImageRequest
 from ...utils.image import decode_base64_to_bytes
 from ...utils.watermark import auto_watermark
-from ...dependencies.auth import get_user_wallet_id
-from typing import Annotated
-from ...config import ProductTitle
 
 router = APIRouter()
 
@@ -20,7 +21,6 @@ async def enqueue_product_image(
     wallet_id: Annotated[str, Depends(get_user_wallet_id)],
     queue: ArqRedis = Depends(get_job_queue),
 ):
-
     image = decode_base64_to_bytes(b64=request.base64_image)
     prompt = (
         "Keep the product geometry, branding, and color unchanged. Remove the original background entirely."

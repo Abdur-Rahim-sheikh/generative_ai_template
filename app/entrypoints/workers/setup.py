@@ -1,6 +1,7 @@
 from arq.connections import RedisSettings
-from .jobs import realistic_image, product_photography
+
 from ...config import settings
+from .jobs import product_photography, realistic_image
 
 REDIS_SETTINGS = RedisSettings(
     host=settings.REDIS_HOST,
@@ -13,7 +14,7 @@ REDIS_SETTINGS = RedisSettings(
 class WorkerSettings:
     functions = [realistic_image, product_photography]
     redis_settings = REDIS_SETTINGS
-    max_jobs = 6
+    max_jobs = 4
     job_timeout = 900
-    keep_result_during = 1800
-    max_retries = 3
+    keep_result = 1800
+    max_tries = 3

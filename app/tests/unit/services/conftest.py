@@ -1,8 +1,10 @@
+from typing import Awaitable, Protocol
+
 import pytest
-from ...fakes import FakeUnitOfWork
-from ....domain.models import Wallet, Product
+
 from ....dependencies.ai_services import _ADAPTER_CACHE
-from typing import Protocol, Awaitable
+from ....domain.models import Product, Wallet
+from ...fakes import FakeUnitOfWork
 
 
 class SeedDbFactory(Protocol):

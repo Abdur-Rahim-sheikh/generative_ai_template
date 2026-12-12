@@ -2,6 +2,7 @@ import base64
 import io
 import os
 import tempfile
+
 import ffmpeg
 import filetype
 from PIL import Image

@@ -1,7 +1,8 @@
-from pydantic import BaseModel, computed_field, field_validator, Field
+from typing import Literal
+
+from pydantic import BaseModel, Field, computed_field, field_validator
 
 from ..utils.image import decode_base64_to_image
-from typing import Literal
 
 
 class PromptToImage(BaseModel):

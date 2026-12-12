@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ..domain.models import Product, UserSession, Transaction, User, Wallet
+from ..domain.models import Product, Transaction, User, UserSession, Wallet
 
 T = TypeVar("T")
 

@@ -3,8 +3,8 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from pydantic import EmailStr
-from sqlmodel import TIMESTAMP, Field, SQLModel, String, Relationship
 from sqlalchemy import CheckConstraint
+from sqlmodel import TIMESTAMP, Field, Relationship, SQLModel, String
 
 TimeStamp = Annotated[
     datetime,

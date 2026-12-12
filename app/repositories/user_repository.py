@@ -5,7 +5,6 @@ from sqlalchemy.orm import joinedload
 from sqlmodel import delete as table_delete
 from sqlmodel import select
 
-
 from ..domain.exceptions import AlreadyExists
 from ..domain.models import User
 from ..interfaces.base_repository import BaseUserRepository

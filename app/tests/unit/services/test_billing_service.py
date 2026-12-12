@@ -1,6 +1,6 @@
 import pytest
 
-from ....domain.exceptions import NotFound, InsufficientFunds
+from ....domain.exceptions import InsufficientFunds, NotFound
 from ....domain.models import Wallet
 from ....services import BillingService
 from .conftest import SeedDbFactory

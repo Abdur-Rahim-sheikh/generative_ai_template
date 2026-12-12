@@ -1,10 +1,10 @@
 from .fake_repositories import (
-    FakeUserRepository,
     FakeProductRepository,
-    FakeWalletRepository,
     FakeTransactionRepository,
-    FakeUserSessionRepository,
     FakeUnitOfWork,
+    FakeUserRepository,
+    FakeUserSessionRepository,
+    FakeWalletRepository,
 )
 
 __all__ = [

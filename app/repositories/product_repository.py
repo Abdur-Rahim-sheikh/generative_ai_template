@@ -1,11 +1,12 @@
 from uuid import UUID
 
-from sqlmodel import select, delete as delete_statement
+from sqlalchemy.exc import IntegrityError
+from sqlmodel import delete as delete_statement
+from sqlmodel import select
 
+from ..domain.exceptions import AlreadyExists
 from ..domain.models import Product
 from ..interfaces.base_repository import BaseProductRepository
-from ..domain.exceptions import AlreadyExists
-from sqlalchemy.exc import IntegrityError
 
 
 class ProductRepository(BaseProductRepository):

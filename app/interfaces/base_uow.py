@@ -1,9 +1,10 @@
 from abc import ABC, abstractmethod
 from typing import Self
+
 from .base_repository import (
     BaseProductRepository,
-    BaseUserRepository,
     BaseTransactionRepository,
+    BaseUserRepository,
     BaseUserSessionRepository,
     BaseWalletRepository,
 )

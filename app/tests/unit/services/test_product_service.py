@@ -1,10 +1,11 @@
-import pytest
 from uuid import uuid4
 
+import pytest
+
+from ....domain.exceptions import NotFound
 from ....schemas.product import CreateProductRequest
 from ....services.product_service import ProductService
 from ...fakes import FakeUnitOfWork
-from ....domain.exceptions import NotFound
 
 
 @pytest.fixture

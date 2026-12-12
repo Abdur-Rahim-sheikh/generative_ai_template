@@ -1,6 +1,6 @@
+from fastapi.security import OAuth2PasswordBearer
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from fastapi.security import OAuth2PasswordBearer
 
 
 class Settings(BaseSettings):

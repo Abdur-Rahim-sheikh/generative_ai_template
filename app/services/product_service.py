@@ -1,7 +1,8 @@
 from uuid import UUID
-from ..interfaces.base_uow import BaseUnitOfWork
-from ..domain.models import Product
+
 from ..domain.exceptions import NotFound
+from ..domain.models import Product
+from ..interfaces.base_uow import BaseUnitOfWork
 from ..schemas.product import CreateProductRequest
 
 

@@ -1,7 +1,8 @@
-from .comfy_client import ComfyClient
-from ..interfaces import BaseImageGenerator
-from .workflow_generator import WorkflowGenerator
 from uuid import uuid4
+
+from ..interfaces import BaseImageGenerator
+from .comfy_client import ComfyClient
+from .workflow_generator import WorkflowGenerator
 
 
 class ComfyImage(BaseImageGenerator):

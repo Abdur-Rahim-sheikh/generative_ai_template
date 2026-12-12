@@ -1,11 +1,12 @@
 from fastapi import Request, status
-from ..domain.exceptions import (
-    DomainException,
-    NotFound,
-    AlreadyExists,
-    InsufficientFunds,
-)
 from fastapi.responses import JSONResponse
+
+from ..domain.exceptions import (
+    AlreadyExists,
+    DomainException,
+    InsufficientFunds,
+    NotFound,
+)
 
 handlers = {
     DomainException: status.HTTP_400_BAD_REQUEST,

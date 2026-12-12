@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
 from fastapi.responses import Response
 
-from ...config import app_logger
+from ...config import ProductTitle, app_logger
 from ...dependencies.ai_services import (
     get_chat_service,
     get_tts_service,
@@ -15,7 +15,6 @@ from ...dependencies.auth import get_user_wallet_id
 from ...schemas.chat import ChatRequest, ChatResponse
 from ...schemas.script import ScriptRequest
 from ...services import ChatService, TTSService
-from ...config import ProductTitle
 
 
 @asynccontextmanager

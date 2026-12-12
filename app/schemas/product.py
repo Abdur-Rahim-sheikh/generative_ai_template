@@ -1,8 +1,8 @@
+from datetime import datetime
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field
-from uuid import UUID
-from datetime import datetime
 
 
 class BaseProduct(BaseModel):

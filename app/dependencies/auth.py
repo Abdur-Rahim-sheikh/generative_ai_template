@@ -17,7 +17,6 @@ def decode_access_token(
     token: Annotated[str, Depends(OAUTH2_SCHEME)],
     security: Annotated[JwtManager, Depends(get_jwt_manager)],
 ) -> dict:
-
     try:
         payload = security.decode(token)
         return payload

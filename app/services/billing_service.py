@@ -1,7 +1,8 @@
-from ..interfaces import BaseUnitOfWork
 from uuid import UUID
-from ..domain.exceptions import NotFound, InsufficientFunds
+
+from ..domain.exceptions import InsufficientFunds, NotFound
 from ..domain.models import Transaction
+from ..interfaces import BaseUnitOfWork
 
 
 class BillingService:
@@ -9,7 +10,6 @@ class BillingService:
         self.uow = uow
 
     async def transact(self, wallet_id: UUID, product_title: str):
-
         async with self.uow as uow:
             wallet = await uow.wallets.get(wallet_id)
 

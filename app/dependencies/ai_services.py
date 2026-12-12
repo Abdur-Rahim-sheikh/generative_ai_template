@@ -1,5 +1,5 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import AsyncGenerator
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -43,7 +43,9 @@ def make_comfy_image() -> ComfyImage:
         return _ADAPTER_CACHE["comfy_image"]
 
     if settings.USE_DUMMY_SERVICES:
-        _ADAPTER_CACHE["comfy_image"] = DummyImageGenerator()
+        _ADAPTER_CACHE["comfy_image"] = DummyImageGenerator(
+            delay=0.25, should_fail=True
+        )
     else:
         _ADAPTER_CACHE["comfy_image"] = ComfyImage(
             client=ComfyClient(host=settings.COMFY_HOST, port=settings.COMFY_PORT)

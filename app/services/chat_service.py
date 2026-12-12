@@ -1,9 +1,9 @@
 from typing import Literal
+from uuid import UUID
 
 from ..interfaces import BaseLLM
 from ..schemas.chat import BaseInformation, ChatResponse, EnhancedTextList
 from .billing_service import BillingService
-from uuid import UUID
 
 
 class ChatService:

@@ -1,10 +1,10 @@
 from uuid import UUID
 
-from ..domain.models import User, Wallet
+from ..adapters import PasswordHasher
 from ..domain.exceptions import NotFound
+from ..domain.models import User, Wallet
 from ..interfaces import BaseUnitOfWork
 from ..schemas.user import CreateUserRequest
-from ..adapters import PasswordHasher
 
 
 class UserService:

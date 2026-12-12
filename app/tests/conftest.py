@@ -1,7 +1,7 @@
 import pytest
 
-from .fakes import FakeUnitOfWork
 from ..services import BillingService
+from .fakes import FakeUnitOfWork
 
 
 @pytest.fixture

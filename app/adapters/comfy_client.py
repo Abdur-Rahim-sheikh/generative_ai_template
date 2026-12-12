@@ -1,13 +1,13 @@
 import asyncio
 import json
 import uuid
+from typing import Self
 
 import aiohttp
 
 from ..config import app_logger
 from ..schemas.comfy import ComfyStatus
 from ..utils.image import encode_bytes_to_base64
-from typing import Self
 
 
 class ComfyClient:
