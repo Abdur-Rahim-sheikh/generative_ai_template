@@ -7,7 +7,7 @@ from ...dependencies.ai_services import image_service_worker_ctx
 async def realistic_image(
     ctx,
     wallet_id: UUID,
-    product_id: UUID,
+    product_title: UUID,
     prompt: str,
     width: int,
     height: int,
@@ -17,7 +17,7 @@ async def realistic_image(
     async with image_service_worker_ctx() as image_service:
         return await image_service.generate_realistic_image(
             wallet_id=wallet_id,
-            product_title=product_id,
+            product_title=product_title,
             prompt=prompt,
             width=width,
             height=height,
@@ -28,7 +28,7 @@ async def realistic_image(
 async def product_photography(
     ctx,
     wallet_id: UUID,
-    product_id: UUID,
+    product_title: UUID,
     reference_image: bytes,
     prompt: str,
     width: int,
@@ -38,7 +38,7 @@ async def product_photography(
     async with image_service_worker_ctx() as image_service:
         return await image_service.generate_product_image(
             wallet_id=wallet_id,
-            product_title=product_id,
+            product_title=product_title,
             reference_image=reference_image,
             prompt=prompt,
             width=width,

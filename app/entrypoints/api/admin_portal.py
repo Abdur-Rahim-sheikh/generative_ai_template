@@ -1,7 +1,8 @@
+import aiohttp
 from fastapi import APIRouter
 
 from ...adapters import CoquiTTS
-from ...config import ProductTitle, settings
+from ...config import ProductTitle, app_logger, settings
 from ...tests.dummies import DummyTTS
 
 dummy_tts = DummyTTS()
@@ -17,7 +18,6 @@ async def coqui_languages() -> list[tuple[str, str]]:
 
 @router.post("/setup-dummy-data")
 async def setup_dummy_data():
-    import aiohttp
 
     async with aiohttp.ClientSession() as session:
         try:
@@ -34,16 +34,23 @@ async def setup_dummy_data():
             pass
 
         for title in ProductTitle():
+            unit = "second" if title == ProductTitle.GENERATED_TTS else "generation"
             try:
-                await session.post(
+                async with session.post(
                     "http://localhost:8000/api/db/create-product",
                     json={
                         "title": title,
                         "description": f"This is a description for {title}.",
                         "coin_cost": 1,
+                        "unit": unit,
                     },
-                )
-            except Exception:
-                pass
+                ) as resp:
+                    if resp.status >= 400:
+                        app_logger.warning(
+                            f"Seeding product {title!r} failed: "
+                            f"{resp.status} {await resp.text()}"
+                        )
+            except Exception as e:
+                app_logger.warning(f"Seeding product {title!r} failed: {e}")
 
         return {"message": "Dummy entries added to the database, go check, apis now!"}

@@ -38,4 +38,8 @@ class BillingService:
             await uow.flush()
 
     async def check_balance(self, wallet_id: UUID):
-        pass
+        async with self.uow as uow:
+            wallet = await uow.wallets.get(wallet_id)
+            if not wallet:
+                raise NotFound(f"Wallet not found with {wallet_id=}")
+            return wallet.coin_balance
