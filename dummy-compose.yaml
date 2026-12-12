@@ -9,7 +9,6 @@ services:
       watch:
         - path: ./pyproject.toml
           action: rebuild
-          target: /app/pyproject.toml
     restart: on-failure
     volumes:
       - ./app:/app/app
@@ -19,13 +18,17 @@ services:
     build:
       context: .
       dockerfile: dockerfiles/Dockerfile
+    develop:
+      watch:
+        - path: ./pyproject.toml
+          action: rebuild
 
     restart: on-failure:3
     volumes:
       - ./app:/app/app
       - ./migrations:/app/migrations
     command:
-      ["/app/.venv/bin/arq", "app.entrypoints.workers.setup.WorkerSettings"]
+      ["/app/.venv/bin/arq", "--watch", "app", "app.entrypoints.workers.setup.WorkerSettings"]
 
   redis:
     image: redis:latest

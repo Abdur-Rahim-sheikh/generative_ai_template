@@ -4,7 +4,7 @@ from arq.connections import ArqRedis
 from arq.jobs import Job, JobStatus
 from fastapi import APIRouter, Depends, HTTPException
 
-from ...config import ProductTitle
+from ...config import ProductTitle, app_logger
 from ...dependencies import get_job_queue
 from ...dependencies.auth import get_user_wallet_id
 from ...schemas.common import JobResponse, StatusResponse
@@ -67,14 +67,20 @@ async def get_status(job_id: str, queue: ArqRedis = Depends(get_job_queue)):
         # further check here
         raise HTTPException(status_code=400, detail="Job id is invalid")
 
-    message = f"Job is in {status.value} state"
-    results = None
-    if status == JobStatus.complete:
-        result_info = await job.result_info()
-        message = "Something went wrong during processing"
-        if result_info.success:
-            message = "Image processed successfully"
-            results = result_info.result
-            results = [auto_watermark(r) for r in results]
+    if status != JobStatus.complete:
+        return StatusResponse(
+            status=status.value, message=f"Job is in {status.value} state"
+        )
 
-    return StatusResponse(status=status, message=message, results=results)
+    # arq reports "complete" for any finished job, whether it succeeded or raised.
+    result_info = await job.result_info()
+    if not result_info.success:
+        app_logger.error(f"Job {job_id} failed: {result_info.result!r}")
+        return StatusResponse(
+            status="failed", message="Something went wrong during processing"
+        )
+
+    results = [auto_watermark(r) for r in result_info.result]
+    return StatusResponse(
+        status=status.value, message="Image processed successfully", results=results
+    )
