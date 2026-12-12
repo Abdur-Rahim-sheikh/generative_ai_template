@@ -15,6 +15,6 @@ class WorkerSettings:
     functions = [realistic_image, product_photography]
     redis_settings = REDIS_SETTINGS
     max_jobs = 4
-    job_timeout = 900
+    job_timeout = settings.ARQ_SETTINGS.JOB_TIMEOUT
     keep_result = 1800
     max_tries = 3

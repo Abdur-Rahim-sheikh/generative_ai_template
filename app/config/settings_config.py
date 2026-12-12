@@ -1,6 +1,10 @@
 from fastapi.security import OAuth2PasswordBearer
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class ArqSettings(BaseSettings):
+    JOB_TIMEOUT: int = 3  # ideally 900 seconds it's for test purpose.
 
 
 class Settings(BaseSettings):
@@ -31,6 +35,13 @@ class Settings(BaseSettings):
     # Comfy connection
     COMFY_HOST: str
     COMFY_PORT: int
+
+    # arq config
+    ARQ_SETTINGS: ArqSettings = Field(default_factory=ArqSettings)
+
+    # image generation delays
+    IMAGE_GENERATION_DELAY: float = 10
+    IMAGE_GENERATION_SHOULD_FAIL: bool = False
 
     # jwt config
     JWT_SECRET_KEY: SecretStr = "supersecretkey"

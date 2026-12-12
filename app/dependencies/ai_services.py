@@ -1,5 +1,6 @@
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
+from typing import Annotated
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -44,7 +45,8 @@ def make_comfy_image() -> ComfyImage:
 
     if settings.USE_DUMMY_SERVICES:
         _ADAPTER_CACHE["comfy_image"] = DummyImageGenerator(
-            delay=0.25, should_fail=True
+            delay=settings.IMAGE_GENERATION_DELAY,
+            should_fail=settings.IMAGE_GENERATION_SHOULD_FAIL,
         )
     else:
         _ADAPTER_CACHE["comfy_image"] = ComfyImage(
@@ -88,11 +90,14 @@ def make_image_service(session: AsyncSession, premium: bool = False) -> ImageSer
 
 
 # Finally, the dependency getters for FastAPI
-def get_chat_service(session: AsyncSession = Depends(get_async_session)) -> ChatService:
+SessionDep = Annotated[AsyncSession, Depends(get_async_session)]
+
+
+def get_chat_service(session: SessionDep) -> ChatService:
     return make_chat_service(session=session)
 
 
-def get_tts_service(session: AsyncSession = Depends(get_async_session)) -> TTSService:
+def get_tts_service(session: SessionDep) -> TTSService:
     return make_tts_service(session=session)
 
 
